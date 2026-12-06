@@ -293,8 +293,8 @@ footer{padding:10px 22px 40px;font-size:15px}
   </figure>
 
   <div class="pair">
-    <figure><img src="img/photo_exterior.jpg" alt="AI 생성 외관 이미지"><figcaption><b>그림 3. 외관 (AI 생성 개념 이미지, Google Gemini)</b></figcaption></figure>
-    <figure><img src="img/photo_cutaway.jpg" alt="AI 생성 내부 절개 이미지"><figcaption><b>그림 4. 내부 절개 (AI 생성 개념 이미지, Google Gemini)</b></figcaption></figure>
+    <figure><img src="photo_exterior.jpg" alt="AI 생성 외관 이미지"><figcaption><b>그림 3. 외관 (AI 생성 개념 이미지, Google Gemini)</b></figcaption></figure>
+    <figure><img src="photo_cutaway.jpg" alt="AI 생성 내부 절개 이미지"><figcaption><b>그림 4. 내부 절개 (AI 생성 개념 이미지, Google Gemini)</b></figcaption></figure>
   </div>
   <div class="note"><ul><li>그림 3·4는 실제 모습을 보여 주는 <b>구조 이해용</b> AI 이미지</li><li>Shell 굵기·배플 수는 실제와 다름 → <b>치수·비율은 그림 1·2 기준</b></li></ul></div>
 </section>
@@ -351,15 +351,15 @@ footer{padding:10px 22px 40px;font-size:15px}
   <div class="eq">q = ṁ<sub>h</sub> c<sub>p,h</sub> (T<sub>h,i</sub> − T<sub>h,o</sub>) = ṁ<sub>c</sub> c<sub>p,c</sub> (T<sub>c,o</sub> − T<sub>c,i</sub>)</div>
 <div class="calc"><div>q = 5 × 4,196.3 × (85 − 75) = <b>209,815 W ≈ 209.8 kW</b></div><div>T<sub>c,o</sub> = 32 + 209,815 / (6 × 4,004.9) = <b>40.73 ℃</b></div><div>열용량률: C<sub>h</sub> = 20,981.5 W/K, C<sub>c</sub> = 24,029.4 W/K → C<sub>min</sub> = 청수</div></div>
   <div class="handbox"><p class="ht">✍ 손계산 확인 (본인 작성)</p>
-  <figure class="hand"><img src="img/hand1a.jpg" alt="손계산 1 열전달률"><figcaption><b>손계산 ① 열전달률</b>: q = 209.815 kW → AI 값 209.8 kW와 일치</figcaption></figure>
-  <figure class="hand"><img src="img/hand1b.jpg" alt="손계산 1 해수 출구 온도"><figcaption><b>손계산 ① 해수 출구 온도</b>: 40.7315 ℃ → 일치. 처음에 해수 c<sub>p</sub>를 4.009로 잘못 옮겨 적은 것을 발견해 4.0049로 고쳐 다시 계산했습니다.</figcaption></figure>
+  <figure class="hand"><img src="hand1a.jpg" alt="손계산 1 열전달률"><figcaption><b>손계산 ① 열전달률</b>: q = 209.815 kW → AI 값 209.8 kW와 일치</figcaption></figure>
+  <figure class="hand"><img src="hand1b.jpg" alt="손계산 1 해수 출구 온도"><figcaption><b>손계산 ① 해수 출구 온도</b>: 40.7315 ℃ → 일치. 처음에 해수 c<sub>p</sub>를 4.009로 잘못 옮겨 적은 것을 발견해 4.0049로 고쳐 다시 계산했습니다.</figcaption></figure>
   </div>
 
   <h3>4-5. 튜브 쪽 (해수) 열전달계수 h<sub>i</sub></h3>
   <div class="eq">V = ṁ / (ρ · N<sub>t</sub>/N<sub>p</sub> · πd<sub>i</sub>²/4) &nbsp;·&nbsp; Re = ρVd<sub>i</sub>/μ &nbsp;·&nbsp; Nu = 0.023 Re<sup>0.8</sup> Pr<sup>0.4</sup> (Dittus–Boelter, 가열) &nbsp;·&nbsp; h<sub>i</sub> = Nu·k/d<sub>i</sub></div>
 <div class="calc"><div>V = 6 / (1,019.6 × 16 × 1.948 × 10⁻⁴) = 1.888 m/s → Re = 39,737 &gt; 10,000 → <b>난류</b></div><div>Nu = 207.6 → <b>h<sub>i</sub> = 8,214 W/m²K</b>. 적용 범위는 Re ≥ 10⁴, 0.6 ≤ Pr ≤ 160으로 만족합니다.</div></div>
   <div class="handbox"><p class="ht">✍ 손계산 확인 (본인 작성)</p>
-  <figure class="hand"><img src="img/hand4.jpg" alt="손계산 h_i"><figcaption><b>손계산 ② 해수 쪽 h<sub>i</sub></b>: Re 39,741 → 난류, h<sub>i</sub> 8,213.7 W/m²K → 일치 (Re 차이 4는 유속을 반올림했기 때문)</figcaption></figure>
+  <figure class="hand"><img src="hand4.jpg" alt="손계산 h_i"><figcaption><b>손계산 ② 해수 쪽 h<sub>i</sub></b>: Re 39,741 → 난류, h<sub>i</sub> 8,213.7 W/m²K → 일치 (Re 차이 4는 유속을 반올림했기 때문)</figcaption></figure>
   </div>
 
   <h3>4-6. Shell 쪽 (청수) 열전달계수 h<sub>o</sub>: Kern 방법</h3>
@@ -394,8 +394,8 @@ footer{padding:10px 22px 40px;font-size:15px}
   <div class="eq">ΔT<sub>lm</sub> = (ΔT<sub>1</sub> − ΔT<sub>2</sub>) / ln(ΔT<sub>1</sub>/ΔT<sub>2</sub>) &nbsp;·&nbsp; A = q / (U F ΔT<sub>lm</sub>) &nbsp;·&nbsp; L = A / (N<sub>t</sub> π d<sub>o</sub>)</div>
 <div class="calc"><div>ΔT<sub>1</sub> = 85 − 40.73 = 44.27 ℃, ΔT<sub>2</sub> = 75 − 32 = 43.00 ℃ → <b>ΔT<sub>lm</sub> = 43.63 ℃</b> (대향류 기준)</div><div>R = 10/8.7316 = 1.1453, P = 8.7316/53 = 0.1647 → <b>F = 0.9923</b> (1-2 통로 식, Bowman–Mueller–Nagle)</div><div>A = 209,815 / (1,639 × 0.9923 × 43.63) = <b>2.957 m²</b> → L = 2.957 / (32 × π × 0.01905) = <b>1.544 m → 1.6 m 채택</b></div></div>
   <div class="handbox"><p class="ht">✍ 손계산 확인 (본인 작성)</p>
-  <figure class="hand"><img src="img/hand2a.jpg" alt="손계산 LMTD"><figcaption><b>손계산 ③ LMTD</b>: 43.6311 ℃ → 일치</figcaption></figure>
-  <figure class="hand"><img src="img/hand2b.jpg" alt="손계산 면적과 길이"><figcaption><b>손계산 ④ 면적과 길이</b>: A 2.95685 m², L 1.54403 m → 일치</figcaption></figure>
+  <figure class="hand"><img src="hand2a.jpg" alt="손계산 LMTD"><figcaption><b>손계산 ③ LMTD</b>: 43.6311 ℃ → 일치</figcaption></figure>
+  <figure class="hand"><img src="hand2b.jpg" alt="손계산 면적과 길이"><figcaption><b>손계산 ④ 면적과 길이</b>: A 2.95685 m², L 1.54403 m → 일치</figcaption></figure>
   </div>
   <details><summary>F 계산식 펼치기</summary>
     <div class="eq">F = √(R²+1) ln[(1−P)/(1−RP)] / { (R−1) ln[ (2 − P(R+1−√(R²+1))) / (2 − P(R+1+√(R²+1))) ] }</div>
@@ -446,8 +446,8 @@ footer{padding:10px 22px 40px;font-size:15px}
   </table></div>
   <ul><li>두 방법은 같은 이론의 다른 형태 → 값이 같아야 하고, <b>실제로 같음</b></li><li><b>F 간접 검증</b>: LMTD × F 면적 = ε-NTU 면적 (1 Shell 2 통로 식)</li><li>나머지 핵심 값은 4번 각 단계 아래 <b>손계산 사진</b>으로 확인</li></ul>
   <div class="handbox"><p class="ht">✍ 손계산 확인: LMTD법 vs 유용도-NTU법 (본인 작성)</p>
-  <figure class="hand"><img src="img/hand2a.jpg" alt="손계산 LMTD"><img src="img/hand2b.jpg" alt="손계산 LMTD 면적" style="margin-top:8px"><figcaption><b>LMTD법</b>: ΔT<sub>lm</sub> 43.6311 ℃ → A = <b>2.95685 m²</b> (4-8의 손계산과 같은 사진)</figcaption></figure>
-  <figure class="hand"><img src="img/hand5.jpg" alt="손계산 유용도-NTU법"><figcaption><b>유용도-NTU법</b>: C<sub>r</sub> 0.873159, ε 0.188679, E 6.573654, NTU 0.230963 → A = <b>2.957 m²</b><br>
+  <figure class="hand"><img src="hand2a.jpg" alt="손계산 LMTD"><img src="hand2b.jpg" alt="손계산 LMTD 면적" style="margin-top:8px"><figcaption><b>LMTD법</b>: ΔT<sub>lm</sub> 43.6311 ℃ → A = <b>2.95685 m²</b> (4-8의 손계산과 같은 사진)</figcaption></figure>
+  <figure class="hand"><img src="hand5.jpg" alt="손계산 유용도-NTU법"><figcaption><b>유용도-NTU법</b>: C<sub>r</sub> 0.873159, ε 0.188679, E 6.573654, NTU 0.230963 → A = <b>2.957 m²</b><br>
   <b>주석</b>: 면적 계산에는 U<sub>o</sub> = 1,639 W/(m²·K)를 적용했으며, A ≈ 2.957 m²이다.</figcaption></figure>
   <p class="ht" style="margin-bottom:10px">비교: LMTD 2.957 m² vs ε-NTU 2.957 m² → 차이 없음 ✓</p>
   </div>
@@ -463,7 +463,7 @@ footer{padding:10px 22px 40px;font-size:15px}
     </tbody>
   </table></div>
   <ul><li>불결계수가 튜브 길이를 <b>가장 크게</b> 좌우함</li><li><b>본인 판단</b>: 첫 설계이므로 보수적인 값보다 실제 운전에 가까운 TEMA 표준값 채택</li></ul>
-  <figure class="single"><img src="img/photo_fouling.jpg" alt="AI 생성 깨끗한 튜브와 오염된 튜브 비교"><figcaption><b>그림 5. 깨끗한 튜브(왼쪽)와 오염된 튜브(오른쪽) (AI 생성 개념 이미지, Google Gemini)</b><ul><li>이해를 돕도록 오염층을 <b>과장</b>한 이미지</li><li>설계 불결계수를 두께로 바꾸면 해수 쪽 약 0.09 mm, 청수 쪽 약 0.18 mm (오염층 k ≈ 1 W/m·K 가정)</li><li>이렇게 얇아도 전체 저항의 <b>46 %</b>를 차지</li></ul></figcaption></figure>
+  <figure class="single"><img src="photo_fouling.jpg" alt="AI 생성 깨끗한 튜브와 오염된 튜브 비교"><figcaption><b>그림 5. 깨끗한 튜브(왼쪽)와 오염된 튜브(오른쪽) (AI 생성 개념 이미지, Google Gemini)</b><ul><li>이해를 돕도록 오염층을 <b>과장</b>한 이미지</li><li>설계 불결계수를 두께로 바꾸면 해수 쪽 약 0.09 mm, 청수 쪽 약 0.18 mm (오염층 k ≈ 1 W/m·K 가정)</li><li>이렇게 얇아도 전체 저항의 <b>46 %</b>를 차지</li></ul></figcaption></figure>
 
   <h3>6-3. 1통로로 하면 더 좋을까</h3>
   <div class="note"><b>이 질문을 한 이유</b><ul><li>2통로는 해수가 뒤쪽 헤드에서 U턴 → 돌아오는 구간은 청수와 같은 방향(<b>평행류</b>)</li><li>강의에서 평행류는 대향류보다 온도차가 작아 <b>불리</b>하다고 배움</li><li>배에서 해수는 사실상 무한 → 한 방향으로 <b>한 번 쓰고 버리면</b> 되지 않을까?</li><li>→ 1통로로 바꾸면 실제로 얼마나 좋아지는지 계산을 맡김</li></ul></div>
