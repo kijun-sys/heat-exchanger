@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선박 엔진 냉각수 쿨러 — Shell and Tube 열교환기 설계 | 202311401 박기준</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#111;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15.5px;line-height:1.6}
+.hero,main,footer{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{padding-top:44px;padding-bottom:10px}
+.course{font-weight:700;color:#0d3a80;margin:0 0 6px}
+h1{font-size:34px;line-height:1.3;margin:0 0 10px}
+h1 span{display:block;font-size:19px;font-weight:600;margin-top:8px}
+.who{font-size:18px;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fff;border:1.5px solid #111;border-radius:10px;padding:12px 16px}
+.card .k{font-size:15px;font-weight:600}
+.card .v{font-size:26px;font-weight:800;color:#0d3a80}
+.card small{font-size:15px;color:#111;font-weight:600}
+.toc{margin:22px 0 6px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.toc a{color:#111;text-decoration:none;border:1px solid #111;border-radius:20px;padding:2px 12px;background:#fff;font-size:15px}
+.toc a:hover{background:#0d3a80;color:#fff}
+.hint{font-size:15px}
+section{background:#fff;border:1px solid #c5ccd6;border-radius:12px;padding:22px 26px;margin:22px 0;scroll-margin-top:12px}
+h2{font-size:23px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2 .n{background:#0d3a80;color:#fff;border-radius:8px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+h3{font-size:17.5px;margin:24px 0 8px;border-left:5px solid #0d3a80;padding-left:10px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:14.5px}
+th,td{border:1px solid #9aa5b3;padding:6px 10px;text-align:left;vertical-align:top}
+thead th{background:#e3e9f2}
+tbody th{background:#f4f6f9;font-weight:600;white-space:nowrap}
+.kv th{width:130px}
+th.hot{background:#fbe3e3}th.cold{background:#dfeafb}
+tr.sel th,tr.sel td{background:#fff6d6;font-weight:700}
+.ai td{font-size:14px}.ai td:first-child{width:38%}
+.eq{background:#f4f6f9;border:1px solid #c5ccd6;border-radius:8px;padding:8px 14px;margin:8px 0;font-family:"Cambria Math","Times New Roman",serif;font-size:16px;overflow-x:auto}
+.note{background:#fffbea;border-left:5px solid #d9a400;padding:8px 14px;border-radius:6px;margin:10px 0}.note ul{margin:4px 0;padding-left:20px}.note li{margin:2px 0}
+section ul{padding-left:22px}section li{margin:3px 0}
+.calc{border-left:3px solid #0d3a80;padding:2px 0 2px 14px;margin:8px 0 12px}.calc div{padding:2px 0}
+.sym{font-size:13.5px;line-height:1.55}
+details{border:1px solid #9aa5b3;border-radius:8px;margin:10px 0;background:#f4f6f9}
+summary{cursor:pointer;padding:10px 14px;font-weight:700}
+details>*:not(summary){padding:0 16px}
+.xlog{background:#fff;padding:6px 18px 14px!important;margin:0 10px 12px;border-radius:6px;font-size:15.5px}
+.xlog h2{font-size:20px;margin-top:22px}.xlog h3{font-size:17px}
+figure{margin:16px 0}
+figcaption{font-size:14.5px;margin-top:6px}
+.svgwrap{border:1px solid #c5ccd6;border-radius:8px;padding:8px;background:#fff}
+.svgwrap svg{width:100%;height:auto;display:block}
+.draw.small .svgwrap{max-width:560px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair img,.single img{width:100%;border-radius:8px;border:1px solid #c5ccd6}
+.single img{max-width:560px;display:block}figcaption ul{margin:4px 0;padding-left:20px}
+.handbox{border:2px dashed #0d3a80;border-radius:10px;padding:6px 14px 2px;margin:10px 0 18px;background:#f7faff}.ht{font-weight:800;color:#0d3a80;margin:6px 0 0}
+.hand img{width:100%;max-width:720px;display:block;border:1px solid #c5ccd6;border-radius:6px}
+.blue{color:#1f5fbf;font-weight:700}.red{color:#c8161d;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}
+.flow span{border:1.5px solid #0d3a80;border-radius:8px;padding:6px 10px;text-align:center;font-weight:700;font-size:15px;line-height:1.35;background:#eef3fb}
+.flow small{font-weight:500;font-size:13.5px;color:#111}
+.flow i{font-style:normal;font-weight:800;color:#0d3a80}
+.eqtab td{font-size:14px}.eqtab td.f{font-family:"Cambria Math","Times New Roman",serif;font-size:15.5px;background:#f7faff;white-space:normal}.eqtab{table-layout:fixed}.eqtab th{white-space:normal}.eqtab td.f{line-height:1.9}
+.animsec{border:2px solid #0d3a80}
+.actl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.actl button{font:inherit;font-weight:700;border:1.5px solid #111;background:#fff;border-radius:8px;padding:4px 12px;cursor:pointer}
+.actl #ro{font-weight:600}
+.animwrap{border:1px solid #c5ccd6;border-radius:8px;background:#fff;overflow-x:auto}
+.animwrap svg{display:block;width:100%;min-width:620px;touch-action:pan-y}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;font-size:13.5px}
+.bar{height:10px;border-radius:4px}.lr{display:flex;justify-content:space-between}
+.cap{font-size:14px;margin:8px 0 0}
+@media(max-width:720px){.leg{grid-template-columns:1fr}}
+.qa{border:1.5px solid #0d3a80;border-radius:10px;padding:10px 16px;margin:12px 0;background:#fff}
+.qh{font-weight:800;font-size:16px;margin-bottom:4px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.tag.fix{background:#fff1c2;color:#6b4e00;border:1px solid #d9a400}.tag.del{background:#fbe3e3;color:#7a1414;border:1px solid #c8161d}
+.qa .q{background:#f4f6f9;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:14.5px}
+.qa .a{font-size:14.5px}.qa .a ul{margin:2px 0 4px}
+.qa .r{font-size:14.5px;margin:6px 0 2px;border-top:1px dashed #9aa5b3;padding-top:6px}
+.map td:last-child{white-space:nowrap}.map a{color:#0d3a80;font-weight:700}
+.refs li{margin:3px 0;font-size:14px;word-break:break-all}
+footer{padding:10px 22px 40px;font-size:15px}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none;font-size:13px;font-weight:700;color:#0d3a80;margin:2px 0 0}
+@media(max-width:720px){
+ body{font-size:15px}
+ .tw table{min-width:600px}.tw table.kv{min-width:0}.tw table.eqtab{min-width:860px}.tw table.ai{min-width:720px}
+ .tw::after{content:"← 표를 좌우로 밀어서 보기";display:block;font-size:12.5px;font-weight:700;color:#0d3a80;margin:-6px 0 8px}
+ .tw:has(table.kv)::after{content:none}
+ .draw .svgwrap{overflow-x:auto}.draw:not(.small) .svgwrap svg{min-width:880px}
+ .swipe{display:block}
+ .eq{font-size:14.5px}
+ .calc div{font-size:14px}
+ .cards .v{font-size:21px}
+}
+@media(max-width:720px){.cards{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}h1{font-size:27px}section{padding:16px}tbody th{white-space:normal}}
+</style></head><body><header class="hero">
+  <p class="course">열전달 · Shell and Tube 열교환기 설계 과제</p>
+  <h1>선박 엔진 냉각수 쿨러 설계<br><span>해수로 엔진 재킷 청수를 식히는 1 Shell – 2 Tube 통로 열교환기</span></h1>
+  <p class="who"><b>202311401 박기준</b> · 국립부경대학교 기계시스템공학과</p>
+  <div class="cards">
+    <div class="card"><div class="k">열전달률 q</div><div class="v">209.8 <small>kW</small></div></div>
+    <div class="card"><div class="k">해수 출구 온도</div><div class="v">40.73 <small>℃</small></div></div>
+    <div class="card"><div class="k">총괄 열전달계수 U<sub>o</sub></div><div class="v">1,639 <small>W/m²K</small></div></div>
+    <div class="card"><div class="k">필요 면적 → 설치 면적</div><div class="v">2.96 → 3.06 <small>m²</small></div></div>
+    <div class="card"><div class="k">튜브 길이 (계산 → 채택)</div><div class="v">1.54 → 1.6 <small>m</small></div></div>
+    <div class="card"><div class="k">압력손실 튜브 / Shell</div><div class="v">0.23 / 0.14 <small>bar</small></div></div>
+  </div>
+  <p class="hint" style="margin:8px 0 0">카드 값은 <b>목표 조건(청수 85 → 75 ℃) 기준 설계값</b>이에요. 튜브 1.6 m 채택 시 예측값(청수 74.71 ℃, 해수 40.99 ℃)은 5번 결과표와 애니메이션에 있어요.</p>
+  <nav class="toc"><b>목차</b>
+    <a href="#anim">애니메이션</a>    <a href="#s1">1. 설계 개요</a><a href="#s2">2. 설계 조건</a><a href="#s3">3. 사양과 단면도</a><a href="#s4">4. 계산 과정</a><a href="#s5">5. 결과</a><a href="#s6">6. 검증</a><a href="#s7">7. AI 사용 기록</a><a href="#s8">8. 적용 분야</a><a href="#s9">9. 참고문헌</a>
+  </nav>
+  <p class="hint">▸ 표시가 있는 회색 상자는 눌러서 펼치면 자세한 계산이 나옵니다.</p>
+</header>
+
+<main>
+<section id="anim" class="animsec">
+  <h2><span class="n">▶</span>열교환 애니메이션</h2>
+  <div class="actl"><button id="pp" type="button">❚❚ 정지</button><label for="sp">속도</label><input type="range" id="sp" min="0.3" max="2.5" step="0.1" value="1"><span id="ro">단면도 위에 마우스를 올리면(휴대폰은 끌면) 그 위치의 온도가 나와요</span></div>
+  <div class="animwrap"><svg id="hx" viewBox="-300 -250 2160 545" role="img" aria-label="청수와 해수가 흐르며 온도에 따라 색이 변하는 애니메이션">
+<defs><linearGradient id="gs" x1="0" x2="1600" gradientUnits="userSpaceOnUse"></linearGradient><linearGradient id="g1" x1="0" x2="1600" gradientUnits="userSpaceOnUse"></linearGradient><linearGradient id="g2" x1="0" x2="1600" gradientUnits="userSpaceOnUse"></linearGradient></defs>
+<rect x="0" y="-110" width="1600" height="220" fill="#888780"/>
+<rect x="0" y="-97" width="1600" height="194" fill="url(#gs)" opacity="0.55"/>
+<g id="tubes"></g>
+<path d="M-25,-110 L-200,-110 Q-240,-110 -240,-70 L-240,70 Q-240,110 -200,110 L-25,110 Z" fill="#fff" stroke="#333" stroke-width="5"/>
+<rect x="-240" y="-5" width="215" height="10" fill="#5F5E5A"/>
+<path d="M1625,-110 L1740,-110 Q1790,-110 1790,-60 L1790,60 Q1790,110 1740,110 L1625,110" fill="#fff" stroke="#333" stroke-width="5"/>
+<g id="baf"></g>
+<path id="psea" d="M-140,230 L-140,52 L1700,52 Q1745,52 1745,0 Q1745,-52 1700,-52 L-140,-52 L-140,-235" fill="none" stroke="none"/>
+<path id="pfr" fill="none" stroke="none"/>
+<g id="dots"></g>
+<rect x="-25" y="-130" width="25" height="260" fill="#5F5E5A"/>
+<rect x="1600" y="-130" width="25" height="260" fill="#5F5E5A"/>
+<line id="cur" x1="0" x2="0" y1="-120" y2="120" stroke="#111" stroke-width="4" stroke-dasharray="12 8" visibility="hidden"/>
+<text x="-140" y="-205" text-anchor="middle" font-size="38" font-weight="700" fill="#111">해수 출구 41.0 ℃</text>
+<text x="-140" y="265" text-anchor="middle" font-size="38" font-weight="700" fill="#111">해수 입구 32 ℃</text>
+<text x="1500" y="-205" text-anchor="middle" font-size="38" font-weight="700" fill="#111">청수 입구 85 ℃</text>
+<text x="260" y="265" text-anchor="start" font-size="38" font-weight="700" fill="#111">청수 출구 74.7 ℃</text>
+<text x="1708" y="160" text-anchor="middle" font-size="30" fill="#111">U턴</text>
+</svg></div>
+  <div class="leg"><div><div id="lf" class="bar"></div><div class="lr"><span>청수 85 ℃</span><span>74.7 ℃ (식으면서 옅어짐)</span></div></div><div><div id="ls" class="bar"></div><div class="lr"><span>해수 32 ℃</span><span>41.0 ℃ (데워지면서 보라로)</span></div></div></div>
+  <p class="cap"><b>Claude(AI)로 제작한 애니메이션</b> · <b>튜브 1.6 m 채택 시</b> 계산한 위치별 예측 온도로 색을 칠함 → 출구 온도가 6번 검증 결과(청수 74.71 ℃, 해수 40.99 ℃)와 같음. 흐름과 온도 변화를 이해하기 위한 시각화이며, 튜브는 8줄만 그림.</p>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>설계 개요</h2>
+  <div class="tw"><table class="kv">
+    <tr><th>용도</th><td><b>Cooler (냉각기)</b> · 엔진 재킷 냉각수(청수)를 해수로 식힘</td></tr>
+    <tr><th>형식</th><td>Shell and Tube, 1 Shell – 2 Tube 통로, 고정 관판, 분할 배플</td></tr>
+    <tr><th>고온 유체</th><td>청수 (엔진 재킷 냉각수) → <b>Shell 쪽</b></td></tr>
+    <tr><th>저온 유체</th><td>해수 → <b>Tube 쪽</b> (오염이 심한 유체를 튜브 안에 → 청소 쉬움)</td></tr>
+    <tr><th>설계 목표</th><td>청수 85 → 75 ℃에 필요한 <b>면적과 튜브 길이</b> 구하기</td></tr>
+  </table></div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>설계 조건</h2>
+  <div class="tw"><table class="grid">
+    <thead><tr><th>항목</th><th class="hot">청수 (고온, Shell 쪽)</th><th class="cold">해수 (저온, Tube 쪽)</th></tr></thead>
+    <tbody>
+      <tr><th>목적</th><td colspan="2"><b>Cooler</b>: 청수(엔진 재킷 냉각수)를 85 → 75 ℃로 냉각, 제거 열량 209.8 kW</td></tr>
+      <tr><th>유체</th><td>청수</td><td>해수</td></tr>
+      <tr><th>입구 온도</th><td>(T<sub>h,i</sub>) 85 ℃ (주어짐)</td><td>(T<sub>c,i</sub>) 32 ℃ (열대 해역 기준)</td></tr>
+      <tr><th>출구 온도</th><td>(T<sub>h,o</sub>) 75 ℃ (목표)</td><td>(T<sub>c,o</sub>) <b>40.73 ℃</b> (계산)</td></tr>
+      <tr><th>질량 유량</th><td>(ṁ<sub>h</sub>) 5 kg/s</td><td>(ṁ<sub>c</sub>) 6 kg/s</td></tr>
+      <tr><th>입구 압력</th><td>(P<sub>h,i</sub>) 3.0 bar</td><td>(P<sub>c,i</sub>) 2.0 bar</td></tr>
+      <tr><th>출구 압력</th><td>(P<sub>h,o</sub>) 약 2.86 bar</td><td>(P<sub>c,o</sub>) 약 1.77 bar</td></tr>
+      <tr><th>물성치 기준 온도</th><td>(T<sub>h,m</sub>) 평균 80 ℃</td><td>(T<sub>c,m</sub>) 평균 36.4 ℃, 염분 (S) 35 g/kg</td></tr>
+      <tr><th>허용 압력손실</th><td colspan="2">각 0.5 bar 이하 (MAN 엔진 프로젝트 가이드)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>사양과 단면도</h2>
+  <div class="tw"><table class="grid">
+    <thead><tr><th>부품</th><th>사양</th><th>정한 근거</th></tr></thead>
+    <tbody>
+      <tr><th>튜브</th><td>(d<sub>o</sub>) 19.05 mm · (t) 1.65 mm · (d<sub>i</sub>) 15.75 mm</td><td>3/4", BWG 16 (가장 흔한 규격)</td></tr>
+      <tr><th>튜브 재질</th><td>Cu-Ni 90/10 · (k<sub>w</sub>) 50 W/m·K</td><td>해수용 표준 재질, 내식성</td></tr>
+      <tr><th>튜브 수 · 통로</th><td>(N<sub>t</sub>) 32개 · (N<sub>p</sub>) 2통로 (통로당 16개)</td><td>해수 유속 1.89 m/s (권장 1.8–2.5)</td></tr>
+      <tr><th>배열</th><td>정삼각 · (P<sub>t</sub>) 23.81 mm (계산에는 23.8125 mm 사용)</td><td>TEMA 최소 피치 1.25 d<sub>o</sub></td></tr>
+      <tr><th>Shell</th><td>(D<sub>s</sub>) 193.7 mm · 8" Sch80 강관</td><td>관다발 약 173 mm + 틈새</td></tr>
+      <tr><th>배플</th><td>(N<sub>b</sub>) 9장 · (B) 150 mm · 25 % 절단</td><td>B = 0.77 D<sub>s</sub>, Shell 유속 0.89 m/s</td></tr>
+      <tr><th>튜브 길이</th><td>(L) <b>1.6 m</b></td><td>계산 1.544 m를 올림 (여유 3.6 %)</td></tr>
+      <tr><th>전열 면적</th><td>(A) 3.064 m²</td><td>N<sub>t</sub>πd<sub>o</sub>L, 바깥 면적 기준</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="draw">
+    <div class="svgwrap"><svg viewBox="-340 -300 2330 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="측면 단면도와 유체 흐름">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8161d"/></marker><marker id="ak" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<rect x="0" y="-109.55" width="1600" height="219.1" fill="#e9edf2" stroke="#111" stroke-width="3"/>
+<rect x="0" y="-96.85" width="1600" height="193.7" fill="#fff"/>
+<rect x="-25" y="-130" width="25" height="260" fill="#8a96a3" stroke="#111" stroke-width="2"/>
+<rect x="1600" y="-130" width="25" height="260" fill="#8a96a3" stroke="#111" stroke-width="2"/>
+<path d="M-25,-110 L-200,-110 Q-240,-110 -240,-70 L-240,70 Q-240,110 -200,110 L-25,110" fill="#eaf1fb" stroke="#111" stroke-width="3"/>
+<rect x="-240" y="-5" width="215" height="10" fill="#555"/>
+<path d="M1625,-110 L1740,-110 Q1790,-110 1790,-60 L1790,60 Q1790,110 1740,110 L1625,110" fill="#eaf1fb" stroke="#111" stroke-width="3"/>
+<line x1="-25" y1="-80" x2="1625" y2="-80" stroke="#7d8a99" stroke-width="5"/>
+<line x1="-25" y1="-60" x2="1625" y2="-60" stroke="#7d8a99" stroke-width="5"/>
+<line x1="-25" y1="-40" x2="1625" y2="-40" stroke="#7d8a99" stroke-width="5"/>
+<line x1="-25" y1="-20" x2="1625" y2="-20" stroke="#7d8a99" stroke-width="5"/>
+<line x1="-25" y1="20" x2="1625" y2="20" stroke="#7d8a99" stroke-width="5"/>
+<line x1="-25" y1="40" x2="1625" y2="40" stroke="#7d8a99" stroke-width="5"/>
+<line x1="-25" y1="60" x2="1625" y2="60" stroke="#7d8a99" stroke-width="5"/>
+<line x1="-25" y1="80" x2="1625" y2="80" stroke="#7d8a99" stroke-width="5"/>
+<rect x="1396" y="-96.85" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="1246" y="-48.425" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="1096" y="-96.85" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="946" y="-48.425" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="796" y="-96.85" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="646" y="-48.425" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="496" y="-96.85" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="346" y="-48.425" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="196" y="-96.85" width="8" height="145.27499999999998" fill="#222"/>
+<rect x="1470" y="-175" width="60" height="67.45" fill="#fbe9e9" stroke="#111" stroke-width="2"/>
+<rect x="70" y="107.55" width="60" height="67.45" fill="#fbe9e9" stroke="#111" stroke-width="2"/>
+<rect x="-170" y="-175" width="60" height="66" fill="#eaf1fb" stroke="#111" stroke-width="2"/>
+<rect x="-170" y="109" width="60" height="66" fill="#eaf1fb" stroke="#111" stroke-width="2"/>
+<path d="M-140,230 L-140,60 L-60,60" stroke="#1f5fbf" stroke-width="9" fill="none" marker-end="url(#ab)"/>
+<path d="M300,50 L1300,50" stroke="#1f5fbf" stroke-width="9" fill="none" marker-end="url(#ab)"/>
+<path d="M1650,50 Q1740,50 1740,0 Q1740,-50 1660,-50" stroke="#1f5fbf" stroke-width="9" fill="none" marker-end="url(#ab)"/>
+<path d="M1300,-50 L300,-50" stroke="#1f5fbf" stroke-width="9" fill="none" marker-end="url(#ab)"/>
+<path d="M-60,-60 L-140,-60 L-140,-230" stroke="#1f5fbf" stroke-width="9" fill="none" marker-end="url(#ab)"/>
+<path d="M1500,-240 L1500,-60 L1470,75 L1330,75 L1320,-75 L1180,-75 L1170,75 L1030,75 L1020,-75 L880,-75 L870,75 L730,75 L720,-75 L580,-75 L570,75 L430,75 L420,-75 L280,-75 L270,75 L130,75 L100,75 L100,235" stroke="#c8161d" stroke-width="7" fill="none" stroke-linejoin="round" stroke-dasharray="26 10" marker-end="url(#ar)"/>
+<text x="-140" y="-245" text-anchor="middle" font-size="34" font-weight="700" font-family="sans-serif" fill="#111" fill="#1f5fbf">해수 출구 40.7 ℃</text>
+<text x="-140" y="280" text-anchor="middle" font-size="34" font-weight="700" font-family="sans-serif" fill="#111">해수 입구 32 ℃ · 6 kg/s</text>
+<text x="1500" y="-252" text-anchor="middle" font-size="34" font-weight="700" font-family="sans-serif" fill="#111">청수 입구 85 ℃ · 5 kg/s</text>
+<text x="250" y="282" text-anchor="start" font-size="34" font-weight="700" font-family="sans-serif" fill="#111">청수 출구 75 ℃</text>
+<text x="-132" y="-18" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">앞쪽 헤드</text>
+<text x="-132" y="35" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">(칸막이)</text>
+<text x="1708" y="140" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">뒤쪽 헤드</text>
+<text x="1708" y="166" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">(U턴)</text>
+<rect x="560" y="-30" width="480" height="38" fill="#fff" stroke="#111" stroke-width="1.5" rx="6"/>
+<text x="800" y="-3" text-anchor="middle" font-size="26" font-family="sans-serif" fill="#111" font-weight="700">튜브 32개 (통로당 16개) · Cu-Ni 90/10</text>
+<line x1="0" y1="-205" x2="1400" y2="-205" stroke="#111" stroke-width="0"/>
+<line x1="0" y1="-150" x2="200" y2="-150" stroke="#111" stroke-width="2" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="100" y="-160" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">200</text>
+<line x1="200" y1="-150" x2="350" y2="-150" stroke="#111" stroke-width="2" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="275" y="-160" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">150</text>
+<line x1="1400" y1="160" x2="1600" y2="160" stroke="#111" stroke-width="2" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="1500" y="152" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">200</text>
+<text x="800" y="160" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#111">배플 9장 · 간격 150 mm · 25 % 절단</text>
+<line x1="0" y1="205" x2="1600" y2="205" stroke="#111" stroke-width="2" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="800" y="235" text-anchor="middle" font-size="26" font-family="sans-serif" fill="#111">튜브 길이 L = 1,600 mm (관판 사이)</text>
+<line x1="1870" y1="-96.85" x2="1870" y2="96.85" stroke="#111" stroke-width="2" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="1885" y="8" font-size="24" font-family="sans-serif" fill="#111">Ds 193.7</text>
+<line x1="1790" y1="-96.85" x2="1870" y2="-96.85" stroke="#111" stroke-width="1" stroke-dasharray="6 6"/>
+<line x1="1790" y1="96.85" x2="1870" y2="96.85" stroke="#111" stroke-width="1" stroke-dasharray="6 6"/>
+</svg></div>
+    <p class="swipe">← 그림을 좌우로 밀어서 보기</p>
+    <figcaption><b>그림 1. 측면 단면도와 흐름 (본인 작성, 치수 단위 mm, 길이·지름 같은 비율)</b><br>
+    <span class="blue">파란 실선</span> 해수: 앞쪽 헤드 아래로 들어와 아래 16개 튜브로 흐르고, 뒤쪽 헤드에서 U턴해 위 16개로 돌아와 위로 나갑니다.<br>
+    <span class="red">빨간 점선</span> 청수: 오른쪽 위로 들어와 배플 9장 사이를 지그재그로 흐른 뒤 왼쪽 아래로 나갑니다. 튜브는 대표로 8줄만 그렸습니다.</figcaption>
+  </figure>
+  <figure class="draw small">
+    <div class="svgwrap"><svg viewBox="-240 -150 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="관판 정면도: 튜브 32개 배치">
+<circle cx="0" cy="0" r="109.55" fill="#e9edf2" stroke="#111" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="96.85" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="-96" y="-4" width="192" height="8" fill="#555"/>
+<circle cx="-59.52" cy="-15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="-59.52" cy="15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="-35.72" cy="-15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="-35.72" cy="15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="-11.90" cy="-15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="-11.90" cy="15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="11.90" cy="-15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="11.90" cy="15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="35.72" cy="-15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="35.72" cy="15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="59.52" cy="-15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="59.52" cy="15.00" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="-47.62" cy="-35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="-47.62" cy="35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="-23.81" cy="-35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="-23.81" cy="35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="0.00" cy="-35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="0.00" cy="35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="23.81" cy="-35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="23.81" cy="35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="47.62" cy="-35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="47.62" cy="35.62" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="-35.72" cy="-56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="-35.72" cy="56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="-11.90" cy="-56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="-11.90" cy="56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="11.90" cy="-56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="11.90" cy="56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="35.72" cy="-56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="35.72" cy="56.24" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="0.00" cy="-76.86" r="9.525" fill="#1f5fbf" fill-opacity="0.55" stroke="#0d3a80" stroke-width="1"/>
+<circle cx="0.00" cy="76.86" r="9.525" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf" stroke-width="1"/>
+<text x="0" y="-127" text-anchor="middle" font-size="11" fill="#111" font-family="sans-serif" font-weight="700">관판 정면도 (튜브 32개, 2통로)</text>
+<text x="0" y="140" text-anchor="middle" font-size="11" fill="#111" font-family="sans-serif">아래 16개(연한색): 1통로 · 위 16개(진한색): 2통로</text>
+<line x1="100" y1="-60" x2="140" y2="-90" stroke="#111"/><text x="142" y="-94" font-size="11" fill="#111" font-family="sans-serif">Shell ID 193.7</text>
+<line x1="60" y1="0" x2="140" y2="30" stroke="#111"/><text x="105" y="44" font-size="11" fill="#111" font-family="sans-serif">통로 칸막이</text>
+<text x="-235" y="-100" font-size="11" fill="#111" font-family="sans-serif">정삼각 피치 23.81 mm</text>
+<text x="-235" y="-84" font-size="11" fill="#111" font-family="sans-serif">튜브 Ø19.05 × 1.65 mm</text>
+</svg></div>
+    <figcaption><b>그림 2. 관판 정면도 (본인 작성)</b>: 칸막이 위·아래로 16개씩 정삼각 배치, 관다발 지름 약 173 mm.</figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure><img src="img/photo_exterior.jpg" alt="AI 생성 외관 이미지"><figcaption><b>그림 3. 외관 (AI 생성 개념 이미지, Google Gemini)</b></figcaption></figure>
+    <figure><img src="img/photo_cutaway.jpg" alt="AI 생성 내부 절개 이미지"><figcaption><b>그림 4. 내부 절개 (AI 생성 개념 이미지, Google Gemini)</b></figcaption></figure>
+  </div>
+  <div class="note"><ul><li>그림 3·4는 실제 모습을 보여 주는 <b>구조 이해용</b> AI 이미지</li><li>Shell 굵기·배플 수는 실제와 다름 → <b>치수·비율은 그림 1·2 기준</b></li></ul></div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>계산 과정</h2>
+  <div class="flow">
+    <span>① 에너지 평형<br><small>q, 해수 출구</small></span><i>→</i>
+    <span>② 물성치·식<br><small>평균 온도</small></span><i>→</i>
+    <span>③ h<sub>i</sub>, h<sub>o</sub><br><small>Re → Nu → h</small></span><i>→</i>
+    <span>④ U<br><small>저항 합</small></span><i>→</i>
+    <span>⑤ LMTD·F → A, L<br><small>ε-NTU로 검산</small></span><i>→</i>
+    <span>⑥ 압력손실<br><small>0.5 bar 확인</small></span>
+  </div>
+
+  <h3>4-1. 가정한 값</h3>
+  <ul>
+    <li>정상 상태이며 외부로 새는 열은 없다 (단열). 위치·운동 에너지 변화는 무시한다.</li>
+    <li>물성치는 각 유체의 입·출구 평균 온도에서 일정하다.</li>
+    <li>청수에 든 소량의 부식 방지제는 무시하고 순수한 물로 본다. 해수 염분은 표준값 35 g/kg으로 한다.</li>
+    <li>튜브 벽 저항은 평판이 아닌 원통 벽으로 계산하고, U는 튜브 바깥 면적을 기준으로 한다.</li>
+    <li>압력손실에서 노즐 손실은 제외한다.</li>
+  </ul>
+
+  <h3>4-2. 물성치와 출처</h3>
+  <div class="tw"><table class="grid num">
+    <thead><tr><th>물성</th><th class="hot">청수 80 ℃, 3 bar</th><th class="cold">해수 36.4 ℃, 35 g/kg</th></tr></thead>
+    <tbody>
+      <tr><th>밀도 ρ [kg/m³]</th><td>971.88</td><td>1,019.6</td></tr>
+      <tr><th>비열 c<sub>p</sub> [J/kg·K]</th><td>4,196.3</td><td>4,004.9</td></tr>
+      <tr><th>점성계수 μ [Pa·s]</th><td>354.10 × 10⁻⁶</td><td>762.9 × 10⁻⁶</td></tr>
+      <tr><th>열전도율 k [W/m·K]</th><td>0.6671</td><td>0.6231</td></tr>
+      <tr><th>Pr = c<sub>p</sub>μ/k</th><td>2.227</td><td>4.903</td></tr>
+      <tr><th>출처</th><td>NIST WebBook (IAPWS)<br>3 bar 표, 80 ℃ 직접 읽음</td><td>MIT Seawater Property Tables<br>표 16·21·2·7, 30–40 ℃ 보간</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><ul><li><b>해수 전용 표를 쓴 이유</b>: 순수한 물보다 c<sub>p</sub> −4.1 %, ρ +2.6 %, μ +8 %</li><li><b>평균 온도</b>: 출구 40 ℃ 가정 → 40.735 → 40.734 ℃ 수렴</li><li><b>교차 확인</b>: 해수 μ, ITTC 7.5-02-01-03 값과 0.7 % 차이</li></ul></div>
+
+  <h3>4-3. 사용한 식</h3>
+  <div class="tw"><table class="grid eqtab">
+    <colgroup><col style="width:13%"><col style="width:47%"><col style="width:26%"><col style="width:13%"></colgroup><thead><tr><th>단계</th><th>사용한 식</th><th>기호 뜻</th><th>출처</th></tr></thead>
+    <tbody>
+      <tr><th>① 에너지 평형</th><td class="f">q = ṁ<sub>h</sub>c<sub>p,h</sub>(T<sub>h,i</sub> − T<sub>h,o</sub>) = ṁ<sub>c</sub>c<sub>p,c</sub>(T<sub>c,o</sub> − T<sub>c,i</sub>)</td><td class="sym">q 열전달률 [W]<br><span style="font-family:'Times New Roman',serif">ṁ</span> 질량 유량 [kg/s]<br>c<sub>p</sub> 비열 [J/kg·K]<br>T 온도 [℃]<br>첨자 h 청수·c 해수·i 입구·o 출구</td><td>열역학 제1법칙</td></tr>
+      <tr><th>② 유속 · Re</th><td class="f">V = ṁ<sub>c</sub> / (ρ · N<sub>t</sub>/N<sub>p</sub> · πd<sub>i</sub>²/4)<br>Re = ρVd<sub>i</sub> / μ</td><td class="sym">V 유속 [m/s]<br>ρ 밀도<br>N<sub>t</sub> 튜브 수<br>N<sub>p</sub> 통로 수<br>d<sub>i</sub> 안지름<br>μ 점성계수 [Pa·s]</td><td>정의식</td></tr>
+      <tr><th>③ 튜브 쪽 h<sub>i</sub></th><td class="f">Nu = 0.023 Re<sup>0.8</sup> Pr<sup>0.4</sup><br>h<sub>i</sub> = Nu·k / d<sub>i</sub></td><td class="sym">Nu 누셀트 수<br>Pr 프란틀 수 (c<sub>p</sub>μ/k)<br>k 유체 열전도율<br>h<sub>i</sub> 튜브 안 열전달계수 [W/m²K]</td><td>Dittus–Boelter (1930)</td></tr>
+      <tr><th>④ Shell 쪽 h<sub>o</sub></th><td class="f">A<sub>s</sub> = D<sub>s</sub>B(P<sub>t</sub> − d<sub>o</sub>)/P<sub>t</sub><br>G<sub>s</sub> = ṁ<sub>h</sub>/A<sub>s</sub><br>D<sub>e</sub> = 1.10/d<sub>o</sub> × (P<sub>t</sub>² − 0.917d<sub>o</sub>²)<br>Nu = 0.36 Re<sup>0.55</sup> Pr<sup>1/3</sup> (μ/μ<sub>w</sub>)<sup>0.14</sup></td><td class="sym">A<sub>s</sub> Shell 유로 면적<br>D<sub>s</sub> Shell 안지름<br>B 배플 간격<br>P<sub>t</sub> 피치<br>d<sub>o</sub> 바깥지름<br>G<sub>s</sub> 질량 유속<br>D<sub>e</sub> 등가 지름<br>μ<sub>w</sub> 벽면 온도의 점성계수</td><td>Kern (1950), D<sub>e</sub>는 Sinnott (C&amp;R Vol.6)</td></tr>
+      <tr><th>⑤ 총괄 U<sub>o</sub></th><td class="f">1/U<sub>o</sub> = 1/h<sub>o</sub> + R<sub>f,o</sub> + d<sub>o</sub>ln(d<sub>o</sub>/d<sub>i</sub>)/(2k<sub>w</sub>) + R<sub>f,i</sub>(d<sub>o</sub>/d<sub>i</sub>) + (d<sub>o</sub>/d<sub>i</sub>)/h<sub>i</sub></td><td class="sym">R<sub>f</sub> 불결계수 [m²K/W]<br>k<sub>w</sub> 튜브 벽 열전도율<br>U<sub>o</sub> 바깥 면적 기준</td><td>직렬 저항 합, R<sub>f</sub>는 TEMA</td></tr>
+      <tr><th>⑥ LMTD법</th><td class="f">ΔT<sub>lm</sub> = (ΔT<sub>1</sub> − ΔT<sub>2</sub>) / ln(ΔT<sub>1</sub>/ΔT<sub>2</sub>)<br>ΔT<sub>1</sub> = T<sub>h,i</sub> − T<sub>c,o</sub><br>ΔT<sub>2</sub> = T<sub>h,o</sub> − T<sub>c,i</sub><br>R = (T<sub>h,i</sub> − T<sub>h,o</sub>)/(T<sub>c,o</sub> − T<sub>c,i</sub>)<br>P = (T<sub>c,o</sub> − T<sub>c,i</sub>)/(T<sub>h,i</sub> − T<sub>c,i</sub>) → F<br>A = q / (U<sub>o</sub> F ΔT<sub>lm</sub>)<br>L = A / (N<sub>t</sub>πd<sub>o</sub>)</td><td class="sym">ΔT<sub>lm</sub> 대수 평균 온도차 (대향류 기준)<br>F 1-2 통로 보정계수 (≤ 1)<br>R 열용량률 비<br>P 해수 쪽 온도 효율<br>A 전열 면적<br>L 튜브 길이</td><td>Bowman–Mueller–Nagle (1940)</td></tr>
+      <tr><th>⑦ 유용도-NTU법</th><td class="f">C = ṁc<sub>p</sub><br>C<sub>r</sub> = C<sub>min</sub>/C<sub>max</sub><br>q<sub>max</sub> = C<sub>min</sub>(T<sub>h,i</sub> − T<sub>c,i</sub>)<br>ε = q/q<sub>max</sub><br>E = [2/ε − (1+C<sub>r</sub>)] / √(1+C<sub>r</sub>²)<br>NTU = −ln[(E−1)/(E+1)] / √(1+C<sub>r</sub>²)<br>A = NTU · C<sub>min</sub> / U<sub>o</sub></td><td class="sym">C 열용량률 [W/K]<br>ε 유용도<br>NTU 전달 단위 수</td><td>Kays &amp; London (1 Shell 2 통로 식)</td></tr>
+      <tr><th>⑧ 압력손실</th><td class="f">튜브: ΔP<sub>t</sub> = N<sub>p</sub>[f(L/d<sub>i</sub>) + 4]·ρV²/2<br>f = (0.790 ln Re − 1.64)<sup>−2</sup><br>Shell: ΔP<sub>s</sub> = f<sub>s</sub>G<sub>s</sub>²(N<sub>b</sub>+1)D<sub>s</sub> / (2ρD<sub>e</sub>φ)<br>f<sub>s</sub> = exp(0.576 − 0.19 ln Re<sub>s</sub>)</td><td class="sym">f 마찰계수<br>N<sub>b</sub> 배플 수<br>φ 점성 보정 (μ/μ<sub>w</sub>)<sup>0.14</sup><br>4 = 헤드 U턴·출입 손실</td><td>Petukhov (1970), Kern (1950)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>4-4. 열역학 제1법칙: 열전달률과 해수 출구 온도 (출구 온도를 계산한 방법)</h3>
+  <div class="eq">q = ṁ<sub>h</sub> c<sub>p,h</sub> (T<sub>h,i</sub> − T<sub>h,o</sub>) = ṁ<sub>c</sub> c<sub>p,c</sub> (T<sub>c,o</sub> − T<sub>c,i</sub>)</div>
+<div class="calc"><div>q = 5 × 4,196.3 × (85 − 75) = <b>209,815 W ≈ 209.8 kW</b></div><div>T<sub>c,o</sub> = 32 + 209,815 / (6 × 4,004.9) = <b>40.73 ℃</b></div><div>열용량률: C<sub>h</sub> = 20,981.5 W/K, C<sub>c</sub> = 24,029.4 W/K → C<sub>min</sub> = 청수</div></div>
+  <div class="handbox"><p class="ht">✍ 손계산 확인 (본인 작성)</p>
+  <figure class="hand"><img src="img/hand1a.jpg" alt="손계산 1 열전달률"><figcaption><b>손계산 ① 열전달률</b>: q = 209.815 kW → AI 값 209.8 kW와 일치</figcaption></figure>
+  <figure class="hand"><img src="img/hand1b.jpg" alt="손계산 1 해수 출구 온도"><figcaption><b>손계산 ① 해수 출구 온도</b>: 40.7315 ℃ → 일치. 처음에 해수 c<sub>p</sub>를 4.009로 잘못 옮겨 적은 것을 발견해 4.0049로 고쳐 다시 계산했습니다.</figcaption></figure>
+  </div>
+
+  <h3>4-5. 튜브 쪽 (해수) 열전달계수 h<sub>i</sub></h3>
+  <div class="eq">V = ṁ / (ρ · N<sub>t</sub>/N<sub>p</sub> · πd<sub>i</sub>²/4) &nbsp;·&nbsp; Re = ρVd<sub>i</sub>/μ &nbsp;·&nbsp; Nu = 0.023 Re<sup>0.8</sup> Pr<sup>0.4</sup> (Dittus–Boelter, 가열) &nbsp;·&nbsp; h<sub>i</sub> = Nu·k/d<sub>i</sub></div>
+<div class="calc"><div>V = 6 / (1,019.6 × 16 × 1.948 × 10⁻⁴) = 1.888 m/s → Re = 39,737 &gt; 10,000 → <b>난류</b></div><div>Nu = 207.6 → <b>h<sub>i</sub> = 8,214 W/m²K</b>. 적용 범위는 Re ≥ 10⁴, 0.6 ≤ Pr ≤ 160으로 만족합니다.</div></div>
+  <div class="handbox"><p class="ht">✍ 손계산 확인 (본인 작성)</p>
+  <figure class="hand"><img src="img/hand4.jpg" alt="손계산 h_i"><figcaption><b>손계산 ② 해수 쪽 h<sub>i</sub></b>: Re 39,741 → 난류, h<sub>i</sub> 8,213.7 W/m²K → 일치 (Re 차이 4는 유속을 반올림했기 때문)</figcaption></figure>
+  </div>
+
+  <h3>4-6. Shell 쪽 (청수) 열전달계수 h<sub>o</sub>: Kern 방법</h3>
+  <div class="eq">A<sub>s</sub> = D<sub>s</sub> · B · (P<sub>t</sub> − d<sub>o</sub>)/P<sub>t</sub> &nbsp;·&nbsp; D<sub>e</sub> = 1.10/d<sub>o</sub> × (P<sub>t</sub>² − 0.917 d<sub>o</sub>²) (Sinnott, 삼각 배열) &nbsp;·&nbsp; Nu = 0.36 Re<sup>0.55</sup> Pr<sup>1/3</sup> (μ/μ<sub>w</sub>)<sup>0.14</sup></div>
+<div class="calc"><div>A<sub>s</sub> = 0.1937 × 0.150 × 0.2 = 58.1 cm², G<sub>s</sub> = 860.4 kg/m²s, D<sub>e</sub> = 13.53 mm</div><div>Re = 32,868 → <b>난류</b> (Kern 범위 2×10³–10⁶). 점성 보정은 물에 닿는 면의 온도 약 69.7 ℃에서 μ<sub>w</sub>를 읽어 0.981</div><div>Nu = 140.7 → <b>h<sub>o</sub> = 6,938 W/m²K</b></div></div>
+
+  <h3>4-7. 총괄 열전달계수 U (바깥 면적 기준)</h3>
+  <div class="eq">1/U<sub>o</sub> = 1/h<sub>o</sub> + R<sub>f,o</sub> + d<sub>o</sub> ln(d<sub>o</sub>/d<sub>i</sub>)/(2k<sub>w</sub>) + R<sub>f,i</sub>(d<sub>o</sub>/d<sub>i</sub>) + (1/h<sub>i</sub>)(d<sub>o</sub>/d<sub>i</sub>)</div>
+  <div class="tw"><table class="grid num">
+    <thead><tr><th>저항</th><th>값 [m²K/W]</th><th>비중</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><th>청수 대류 1/h<sub>o</sub></th><td>1.441 × 10⁻⁴</td><td>23.6 %</td><td>4-5</td></tr>
+      <tr><th>청수 오염 R<sub>f,o</sub></th><td>1.76 × 10⁻⁴</td><td><b>28.8 %</b></td><td>TEMA RGP-T-2.4 엔진 재킷 냉각수</td></tr>
+      <tr><th>튜브 벽</th><td>3.62 × 10⁻⁵</td><td>5.9 %</td><td>Cu-Ni 90/10, k = 50</td></tr>
+      <tr><th>해수 오염 R<sub>f,i</sub> × d<sub>o</sub>/d<sub>i</sub></th><td>1.064 × 10⁻⁴</td><td>17.4 %</td><td>TEMA 해수 52 ℃ 이하, 0.000088</td></tr>
+      <tr><th>해수 대류 (1/h<sub>i</sub>) × d<sub>o</sub>/d<sub>i</sub></th><td>1.473 × 10⁻⁴</td><td>24.1 %</td><td>4-4</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>U<sub>o</sub> = 1,639 W/m²K</b> (오염이 없을 때 3,052)</p>
+  <div class="note"><ul><li><b>실무 범위와 비교</b>: C&amp;R Vol.6 표 12.1 물–물 800–1,500보다 조금 큼</li><li><b>이유</b>: 해수 유속이 높고(1.89 m/s) TEMA 해수 불결계수가 작음</li><li>범위표는 예비 설계용 대략값 → 불결계수별 비교는 6-2</li></ul></div>
+
+  <h3>4-8. LMTD법: 면적과 튜브 길이</h3>
+  <div class="note"><b>보정계수 F란?</b><ul>
+    <li><b>왜 필요한가</b>: LMTD 식은 순수한 대향류(또는 평행류)일 때만 정확함. 이 설계는 해수가 U턴하는 2통로라서 대향류 구간과 평행류 구간이 섞여 있음</li>
+    <li><b>뜻</b>: 실제 평균 온도차 = F × 대향류 LMTD. 섞인 흐름은 순수 대향류보다 불리하므로 <b>F ≤ 1</b> (1이면 대향류와 같음)</li>
+    <li><b>구하는 법</b>: 두 온도 비 R과 P를 구해 1-2 통로 F 식(또는 F 선도)에 넣음
+      <br>R = 청수 온도 변화 / 해수 온도 변화 (두 유체의 열용량률 비)
+      <br>P = 해수 온도 변화 / 최대 온도차(T<sub>h,i</sub> − T<sub>c,i</sub>) (해수 쪽 온도 효율)</li>
+    <li><b>판단 기준</b>: 실무에서는 보통 F ≥ 0.75–0.8이면 그 구조를 씀. 그보다 작으면 Shell 수를 늘림</li>
+    <li><b>이 설계</b>: F = 0.9923 → U를 같게 두면 이상적인 대향류보다 필요 면적이 약 0.8 %만 커서 1 Shell로 충분함</li>
+  </ul></div>
+  <div class="eq">ΔT<sub>lm</sub> = (ΔT<sub>1</sub> − ΔT<sub>2</sub>) / ln(ΔT<sub>1</sub>/ΔT<sub>2</sub>) &nbsp;·&nbsp; A = q / (U F ΔT<sub>lm</sub>) &nbsp;·&nbsp; L = A / (N<sub>t</sub> π d<sub>o</sub>)</div>
+<div class="calc"><div>ΔT<sub>1</sub> = 85 − 40.73 = 44.27 ℃, ΔT<sub>2</sub> = 75 − 32 = 43.00 ℃ → <b>ΔT<sub>lm</sub> = 43.63 ℃</b> (대향류 기준)</div><div>R = 10/8.7316 = 1.1453, P = 8.7316/53 = 0.1647 → <b>F = 0.9923</b> (1-2 통로 식, Bowman–Mueller–Nagle)</div><div>A = 209,815 / (1,639 × 0.9923 × 43.63) = <b>2.957 m²</b> → L = 2.957 / (32 × π × 0.01905) = <b>1.544 m → 1.6 m 채택</b></div></div>
+  <div class="handbox"><p class="ht">✍ 손계산 확인 (본인 작성)</p>
+  <figure class="hand"><img src="img/hand2a.jpg" alt="손계산 LMTD"><figcaption><b>손계산 ③ LMTD</b>: 43.6311 ℃ → 일치</figcaption></figure>
+  <figure class="hand"><img src="img/hand2b.jpg" alt="손계산 면적과 길이"><figcaption><b>손계산 ④ 면적과 길이</b>: A 2.95685 m², L 1.54403 m → 일치</figcaption></figure>
+  </div>
+  <details><summary>F 계산식 펼치기</summary>
+    <div class="eq">F = √(R²+1) ln[(1−P)/(1−RP)] / { (R−1) ln[ (2 − P(R+1−√(R²+1))) / (2 − P(R+1+√(R²+1))) ] }</div>
+    <ul><li>√(R²+1) = 1.5204 → F = 0.9923</li><li>U를 같게 두고 이상적인 대향류로 바꾸면 A = 2.934 m² → 필요 면적이 약 0.8 % 감소</li><li>이유: 해수가 8.7 ℃만 올라 평행류 구간에서도 온도차가 크게 남음</li></ul>
+  </details>
+
+  <h3>4-9. 유용도-NTU법 (같은 면적을 다른 방법으로)</h3>
+  <div class="eq">ε = q / q<sub>max</sub> &nbsp;·&nbsp; E = [2/ε − (1+C<sub>r</sub>)] / √(1+C<sub>r</sub>²) &nbsp;·&nbsp; NTU = −ln[(E−1)/(E+1)] / √(1+C<sub>r</sub>²) &nbsp;·&nbsp; A = NTU·C<sub>min</sub>/U</div>
+<div class="calc"><div>C<sub>r</sub> = 0.8732, q<sub>max</sub> = 20,981.5 × 53 = 1,112 kW → ε = 0.1887 → E = 6.5736 → NTU = 0.2310 → <b>A = 2.957 m²</b> (U<sub>o</sub> = 1,639 적용)</div><div><b>1.6 m 채택 시 예측 (rating 계산)</b>: NTU 0.2394 → ε 0.1942 → q 215.9 kW → 청수 출구 <b>74.71 ℃</b> (목표 75 ℃ 만족), 해수 출구 40.99 ℃</div></div>
+
+  <h3>4-10. 압력손실</h3>
+  <div class="tw"><table class="grid num">
+    <thead><tr><th></th><th>식</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><th>튜브 쪽</th><td>ΔP = N<sub>p</sub>·f·(L/d<sub>i</sub>)·ρV²/2 + 4N<sub>p</sub>·ρV²/2<br>f = (0.790 ln Re − 1.64)⁻² = 0.0221 (Petukhov)</td><td>8.2 + 14.5 = 22.7 kPa = <b>0.227 bar</b> ✓</td></tr>
+      <tr><th>Shell 쪽</th><td>ΔP = f·G<sub>s</sub>²·(N<sub>b</sub>+1)·D<sub>s</sub> / (2ρ·D<sub>e</sub>·φ)<br>f = exp(0.576 − 0.19 ln Re) = 0.2465 (Kern)</td><td>13.7 kPa = <b>0.137 bar</b> ✓</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li>두 쪽 모두 허용값 <b>0.5 bar 이하</b> ✓ (노즐 손실 제외 기준)</li><li>펌프 수력 동력: 튜브 쪽 약 134 W, Shell 쪽 약 70 W</li><li>튜브 쪽 손실의 64 %는 헤드 U턴·출입 손실 (2통로 구조의 대가)</li></ul>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>결과</h2>
+  <div class="tw"><table class="grid num result">
+    <thead><tr><th>항목</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><th>열전달률 (q)</th><td><b>209.8 kW</b> (1.6 m 채택 시 계산 예측 215.9 kW)</td></tr>
+      <tr><th>출구 온도 (T<sub>h,o</sub>, T<sub>c,o</sub>)</th><td>청수 75 ℃ (1.6 m 채택 시 예측 74.71 ℃) · 해수 <b>40.73 ℃</b> (1.6 m 채택 시 예측 40.99 ℃)</td></tr>
+      <tr><th>h<sub>i</sub> / h<sub>o</sub></th><td>8,214 / 6,938 W/m²K (둘 다 난류)</td></tr>
+      <tr><th>총괄 열전달계수 (U<sub>o</sub>)</th><td><b>1,639 W/m²K</b></td></tr>
+      <tr><th>LMTD (ΔT<sub>lm</sub>) · 보정계수 (F)</th><td>43.63 ℃ · 0.9923</td></tr>
+      <tr><th>필요 / 설치 면적 (A)</th><td><b>2.957 m²</b> / 3.064 m² (여유 3.6 %)</td></tr>
+      <tr><th>튜브 길이 (L)</th><td>계산 1.544 m → <b>채택 1.6 m</b></td></tr>
+      <tr><th>압력손실 (ΔP<sub>t</sub> / ΔP<sub>s</sub>)</th><td>0.227 / 0.137 bar (허용 0.5 bar, 노즐 손실 제외)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>검증</h2>
+  <h3>6-1. LMTD법과 유용도-NTU법 비교</h3>
+  <div class="tw"><table class="grid num">
+    <thead><tr><th></th><th>LMTD법</th><th>유용도-NTU법</th><th>차이</th></tr></thead>
+    <tbody>
+      <tr><th>필요 면적 A (U<sub>o</sub> = 1,639 공통)</th><td>약 2.957 m²</td><td>약 2.957 m²</td><td>0.00 %</td></tr>
+      <tr><th>필요 튜브 길이 L</th><td>약 1.544 m</td><td>약 1.544 m</td><td>0.00 %</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li>두 방법은 같은 이론의 다른 형태 → 값이 같아야 하고, <b>실제로 같음</b></li><li><b>F 간접 검증</b>: LMTD × F 면적 = ε-NTU 면적 (1 Shell 2 통로 식)</li><li>나머지 핵심 값은 4번 각 단계 아래 <b>손계산 사진</b>으로 확인</li></ul>
+  <div class="handbox"><p class="ht">✍ 손계산 확인: LMTD법 vs 유용도-NTU법 (본인 작성)</p>
+  <figure class="hand"><img src="img/hand2a.jpg" alt="손계산 LMTD"><img src="img/hand2b.jpg" alt="손계산 LMTD 면적" style="margin-top:8px"><figcaption><b>LMTD법</b>: ΔT<sub>lm</sub> 43.6311 ℃ → A = <b>2.95685 m²</b> (4-8의 손계산과 같은 사진)</figcaption></figure>
+  <figure class="hand"><img src="img/hand5.jpg" alt="손계산 유용도-NTU법"><figcaption><b>유용도-NTU법</b>: C<sub>r</sub> 0.873159, ε 0.188679, E 6.573654, NTU 0.230963 → A = <b>2.957 m²</b><br>
+  <b>주석</b>: 면적 계산에는 U<sub>o</sub> = 1,639 W/(m²·K)를 적용했으며, A ≈ 2.957 m²이다.</figcaption></figure>
+  <p class="ht" style="margin-bottom:10px">비교: LMTD 2.957 m² vs ε-NTU 2.957 m² → 차이 없음 ✓</p>
+  </div>
+
+  <h3>6-2. 불결계수를 바꾸면 결과가 얼마나 달라지나</h3>
+  <div class="tw"><table class="grid num">
+    <thead><tr><th>해수 R<sub>f</sub> [m²K/W]</th><th>U [W/m²K]</th><th>A [m²]</th><th>L [m]</th></tr></thead>
+    <tbody>
+      <tr class="sel"><th>0.000088 (TEMA, 52 ℃ 이하) ← 채택</th><td>1,639</td><td>2.96</td><td>1.54</td></tr>
+      <tr><th>0.000176 (TEMA 52 ℃ 초과 값, 여유)</th><td>1,396</td><td>3.47</td><td>1.81</td></tr>
+      <tr><th>0.0003 (C&amp;R 하한)</th><td>1,154</td><td>4.20</td><td>2.19</td></tr>
+      <tr><th>0.0005</th><td>902</td><td>5.37</td><td>2.81</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li>불결계수가 튜브 길이를 <b>가장 크게</b> 좌우함</li><li><b>본인 판단</b>: 첫 설계이므로 보수적인 값보다 실제 운전에 가까운 TEMA 표준값 채택</li></ul>
+  <figure class="single"><img src="img/photo_fouling.jpg" alt="AI 생성 깨끗한 튜브와 오염된 튜브 비교"><figcaption><b>그림 5. 깨끗한 튜브(왼쪽)와 오염된 튜브(오른쪽) (AI 생성 개념 이미지, Google Gemini)</b><ul><li>이해를 돕도록 오염층을 <b>과장</b>한 이미지</li><li>설계 불결계수를 두께로 바꾸면 해수 쪽 약 0.09 mm, 청수 쪽 약 0.18 mm (오염층 k ≈ 1 W/m·K 가정)</li><li>이렇게 얇아도 전체 저항의 <b>46 %</b>를 차지</li></ul></figcaption></figure>
+
+  <h3>6-3. 1통로로 하면 더 좋을까</h3>
+  <div class="note"><b>이 질문을 한 이유</b><ul><li>2통로는 해수가 뒤쪽 헤드에서 U턴 → 돌아오는 구간은 청수와 같은 방향(<b>평행류</b>)</li><li>강의에서 평행류는 대향류보다 온도차가 작아 <b>불리</b>하다고 배움</li><li>배에서 해수는 사실상 무한 → 한 방향으로 <b>한 번 쓰고 버리면</b> 되지 않을까?</li><li>→ 1통로로 바꾸면 실제로 얼마나 좋아지는지 계산을 맡김</li></ul></div>
+  <div class="tw"><table class="grid num">
+    <thead><tr><th>구성</th><th>해수 유속</th><th>U</th><th>A</th><th>L</th></tr></thead>
+    <tbody>
+      <tr class="sel"><th>2통로 32개 (채택)</th><td>1.89 m/s</td><td>1,639</td><td>2.957 m²</td><td>1.54 m</td></tr>
+      <tr><th>1통로 32개</th><td>0.94 m/s (최소 기준 근처)</td><td>1,390</td><td>3.459 m² (+17 %)</td><td>1.81 m</td></tr>
+      <tr><th>1통로 16개</th><td>1.89 m/s</td><td>1,639</td><td>2.934 m² (−0.8 %)</td><td>3.06 m (약 2배)</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li>U를 같게 두고 이상적인 대향류로 바꾸면 같은 냉각 목표에 필요한 면적이 <b>약 0.8 % 감소</b>할 뿐</li><li>대가: 유속 저하로 면적 +17 %, 또는 길이 2배</li><li>튜브는 열교환기 가격의 30–50 % → <b>2통로 유지</b></li><li>1통로 16개는 Shell 쪽 조건(h<sub>o</sub>)을 그대로 둔 <b>예비 비교</b> → 실제로는 Shell 크기와 h<sub>o</sub>도 달라질 수 있음</li></ul>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>AI 사용 기록</h2>
+  <div class="tw"><table class="kv">
+    <tr><th>사용한 AI</th><td><b>Claude</b> (Anthropic, claude.ai): 설계 계산, 자료 조사, 웹페이지·애니메이션 제작<br><b>Google Gemini</b>: 그림 3·4·5 개념 이미지 생성</td></tr>
+    <tr><th>방법</th><td>단계별로 직접 질문하고, 결과는 손계산·검산·출처 대조로 확인한 뒤 사용함. 질문은 뜻을 유지하고 문장만 다듬어 기록함.</td></tr>
+  </table></div>
+  <h3>7-1. 핵심 질문 3개 (자세히)</h3>
+  <div class="qa">
+    <div class="qh"><span class="tag fix">고친 것</span> Q1. 열전달률과 해수 출구 온도</div>
+    <p class="q"><b>질문</b> "Shell and Tube 열교환기로 선박 엔진 냉각수 쿨러를 설계하려고 해. 고온은 청수 85 ℃ → 75 ℃, 유량 5 kg/s, 저온은 해수 입구 32 ℃, 유량 6 kg/s야. 열역학 제1법칙(q = C·ΔT)으로 열전달률을 구하고, 해수 출구 온도를 LMTD로 계산해 줘. 사용한 물성치와 출처도 알려줘."</p>
+    <div class="a"><b>AI 답 요약</b><ul>
+      <li>출구 온도는 LMTD가 아니라 <b>에너지 평형</b>으로 구함. LMTD는 출구 온도를 모두 안 뒤 면적을 구할 때 씀</li>
+      <li>q = ṁ<sub>h</sub>c<sub>p,h</sub>ΔT<sub>h</sub> = 209.8 kW, 해수 출구 = 32 + q/(ṁ<sub>c</sub>c<sub>p,c</sub>) = 40.73 ℃</li>
+      <li>해수 c<sub>p</sub>는 출구를 모르므로 평균 온도를 가정해 반복 계산 (1회에 수렴)</li></ul></div>
+    <p class="r"><b>판단</b> 내 질문의 계산 순서가 틀렸음을 받아들여 <b>에너지 평형 → LMTD 순서로 고침</b>. 결과값은 손계산(4-4)으로 확인 후 그대로 씀. 물성치 출처는 교재 대신 NIST·MIT 해수 표로 바꿔 달라고 추가 요청함.</p>
+  </div>
+  <div class="qa">
+    <div class="qh"><span class="tag del">버린 것</span> 확인 2. U가 실무 범위보다 큰 이유와 불결계수 선택</div>
+    <p class="q"><b>질문</b> "U가 실무 표 범위(800–1,500 W/m²K)보다 큰데 괜찮아? 해수 불결계수가 출처마다 다르던데 어떤 걸 써야 하고, 바꾸면 결과가 얼마나 달라져?"</p>
+    <div class="a"><b>AI 답 요약</b><ul>
+      <li>범위표는 예비 설계용 대략값. 차이의 주원인은 해수 불결계수 선택</li>
+      <li>출처 비교: TEMA 0.000088 vs C&amp;R 0.0003–0.001 m²K/W (3–10배 차이)</li>
+      <li>불결계수에 따라 튜브 길이가 1.54 → 2.81 m까지 변함 (6-2 표). 선택은 설계자 판단</li></ul></div>
+    <p class="r"><b>판단</b> 첫 설계이므로 실제 운전에 가까운 <b>TEMA 0.000088을 직접 선택</b>. 0.000176(여유 적용)과 C&amp;R 값은 조건 근거가 약하거나 지나치게 보수적이라 <b>버림</b>.</p>
+  </div>
+  <div class="qa">
+    <div class="qh"><span class="tag del">버린 것</span> 확인 3. 1통로로 하면 안 될까?</div>
+    <p class="q"><b>질문</b> "2통로는 돌아오는 통로가 평행류라 손해 아니야? 해수는 거의 무한하니까 한 방향으로만 흘리는 1통로로 하면 안 돼?"</p>
+    <div class="a"><b>AI 답 요약</b><ul>
+      <li>U를 같게 두고 이상적인 대향류로 바꾸면 같은 냉각 목표에 필요한 면적이 약 0.8 % 감소할 뿐 (F = 0.992). 해수 온도가 8.7 ℃만 올라 평행류 구간에서도 온도차가 크게 남음</li>
+      <li>1통로 32개: 유속 0.94 m/s로 떨어져 h<sub>i</sub>가 줄고 면적 +17 %</li>
+      <li>1통로 16개: 유속은 유지되지만 튜브 길이가 약 2배(3.06 m)</li></ul></div>
+    <p class="r"><b>판단</b> 0.8 %를 얻으려고 면적이나 길이를 크게 늘리는 건 손해라 <b>1통로 안을 버리고 2통로 유지</b> (6-3 표).</p>
+  </div>
+  <h3>7-2. 전체 주요 질문 (요약)</h3>
+  <div class="tw"><table class="grid ai">
+    <thead><tr><th>주요 질문</th><th>그대로 쓴 것</th><th>고친 것 / 버린 것과 이유</th></tr></thead>
+    <tbody>
+      <tr><td><b>Q1.</b> 청수 85 → 75 ℃·5 kg/s, 해수 32 ℃·6 kg/s로 열역학 제1법칙으로 q를 구하고, 해수 출구 온도를 LMTD로 계산해 줘. 물성치와 출처도.</td><td>q 209.8 kW, 해수 출구 40.73 ℃ (손계산으로 확인)</td><td><b>고침</b>: 출구 온도는 LMTD가 아니라 에너지 평형으로 구한다는 AI 지적을 받아 계산 순서를 바로잡음.<br><b>고침</b>: 물성치 출처를 교재 부록 표에서 실무 표준 자료(NIST, MIT 해수 표)로 바꾸도록 요청함.</td></tr>
+      <tr><td><b>확인.</b> 청수 표에는 염분이 없던데, 해수에 그대로 쓰면 안 되는 이유는?</td><td>해수 전용 물성 자료, 평균 온도 반복 방법</td><td>-</td></tr>
+      <tr><td><b>Q.</b> 해수 튜브로 실제로 어떤 재질을 많이 써? 구리-니켈도 일반적이야? 19 mm·두께 1 mm도?</td><td>3/4" 튜브, Cu-Ni 90/10</td><td><b>고침</b>: 과제 예시 두께 1 mm는 실무보다 얇아서 BWG 16 (1.65 mm)으로 바꿈.</td></tr>
+      <tr><td><b>Q2.</b> 유속 1–2 m/s가 되게 튜브 수·통로 수, Shell 지름, 배플 간격을 정해 줘.</td><td>32개·2통로, Shell 193.7 mm, 배플 150 mm</td><td>-</td></tr>
+      <tr><td><b>Q3.</b> h<sub>i</sub>, h<sub>o</sub>, U를 구하고 층류/난류 판정, 상관식 적용 범위, 불결계수 출처를 알려줘.</td><td>Dittus–Boelter h<sub>i</sub>, Kern h<sub>o</sub>, U 1,639</td><td><b>버림</b>: Gnielinski h<sub>i</sub> 9,190은 12 % 크게 나와 면적을 작게 만들므로 보수적인 DB 값을 씀.<br><b>버림</b>: 해수 불결계수 0.000176과 C&amp;R 0.0003–0.001은 조건 근거가 약하거나 지나치게 보수적이라 TEMA 0.000088을 직접 선택함.</td></tr>
+      <tr><td><b>확인.</b> 저항 중 뭐가 제일 커? 성능을 올리려면 뭘 바꿔야 해?</td><td>청수 오염이 가장 큼(28.8 %), 오염 관리가 핵심</td><td>-</td></tr>
+      <tr><td><b>Q4–5.</b> LMTD와 F로 면적·길이를 구하고, ε-NTU로도 구해서 비교해 줘. 반올림 길이에서 출구 온도도 확인해 줘.</td><td>A 2.957 m², L 1.6 m, 두 방법 일치</td><td>F 손계산은 생략하고 두 방법의 일치로 간접 검증함.</td></tr>
+      <tr><td><b>확인.</b> 2통로는 돌아오는 구간이 평행류라 손해 아니야? 해수는 거의 무한하니까 한 방향으로만 흘리고 버리는 1통로로 하면 안 돼?<br><small>이유: 평행류는 대향류보다 불리하다고 배웠고, 해수는 되돌려 쓸 필요가 없다고 생각함</small></td><td>2통로 유지 (손해 0.8 %)</td><td>1통로 안은 <b>버림</b>: 유속이 떨어져 면적이 17 % 늘거나, 길이가 2배가 됨</td></tr>
+      <tr><td><b>Q6.</b> 1.6 m에서 압력손실이 0.5 bar 이하인지 확인해 줘.</td><td>0.227 / 0.137 bar</td><td>-</td></tr>
+      <tr><td><b>Q7.</b> 이 쿨러가 실제로 쓰이는 곳은?</td><td>8번 항목 내용</td><td>-</td></tr>
+      <tr><td><b>Q.</b> 청수와 해수가 흐르며 열교환되는 모습을, 온도에 따라 색이 점점 바뀌는 애니메이션으로 만들 수 있어?</td><td>맨 위 애니메이션 (설계값으로 계산한 위치별 온도로 색 표시)</td><td><b>버림</b>: 물성치까지 표시하는 안. 이 쿨러에서는 물성 변화가 작아 잘 보이지 않고, "평균 온도에서 물성 일정" 가정과 헷갈릴 수 있어 온도만 표시함.</td></tr>
+      <tr><td><b>검토.</b> 완성된 페이지를 다른 AI로 검토해 오류가 있는지 확인함</td><td>U 1,639, 면적 2.957 m², 튜브 1.6 m (변화 없음, 손계산과 일치)</td><td><b>고침</b>: 기존 표기식과 수치가 일치하지 않아 Sinnott의 삼각 배열 식으로 통일하고 재계산함 (D<sub>e</sub> 13.53 mm, h<sub>o</sub> 6,938).<br><b>고침</b>: 유속 식 기호(N<sub>t</sub>/N<sub>p</sub>), "실제 운전" 표현을 "1.6 m 채택 시 예측"으로, 0.8 %의 의미, 노즐 손실 제외 표시를 보완함.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>적용 분야</h2>
+  <ul>
+    <li><b>선박 엔진 재킷 냉각수 냉각 (이 설계)</b><br>엔진을 식히고 데워진 청수를 해수로 식혀 다시 엔진으로 보냄. 청수 루프가 닫혀 있어 엔진에 해수가 들어가지 않음</li>
+    <li><b>해수 직접 냉각 Shell and Tube 쿨러를 쓰는 곳</b><br>어선 · 작업선 · 예인선 · 구조선 · 연구선 · 해군 함정 · 해양 플랜트 · 상선 보조(발전기) 엔진</li>
+    <li><b>육상 해안 설비</b><br>해안 발전소 등: 해수는 튜브 쪽, 닫힌 냉각수는 Shell 쪽 (같은 구성)</li>
+    <li><b>비교: 최신 대형 상선</b><br>중앙 냉각 방식 (해수 → 티타늄 판형 중앙 냉각기 → 저온 청수 → 각 기기)<br>Shell and Tube는 설치비가 싸고 청소가 쉬운 대신, 판형보다 크고 정비 공간이 더 필요</li>
+  </ul>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>참고문헌</h2>
+  <h3>일반 내용 출처</h3>
+  <ol class="refs">
+    <li>NIST Chemistry WebBook, SRD 69, Thermophysical Properties of Fluid Systems (Water, IAPWS-95). https://webbook.nist.gov/chemistry/fluid/</li>
+    <li>Nayar, K. G., Sharqawy, M. H., Lienhard, J. H., MIT Seawater Property Tables (Thermophysical properties of seawater), MIT. https://web.mit.edu/seawater/</li>
+    <li>ITTC Recommended Procedures 7.5-02-01-03, Fresh Water and Seawater Properties.</li>
+    <li>TEMA, Standards of the Tubular Exchanger Manufacturers Association, RGP-T-2.4 (Design Fouling Resistances).</li>
+    <li>Sinnott, R. K., Coulson &amp; Richardson's Chemical Engineering Vol. 6, Chapter 12 Heat-transfer equipment (표 12.1 U 범위, 관다발 지름 식).</li>
+    <li>Kern, D. Q., Process Heat Transfer, McGraw-Hill, 1950 (Shell 쪽 h<sub>o</sub>와 압력손실).</li>
+    <li>Dittus, F. W., Boelter, L. M. K., 1930 / Petukhov, B. S., 1970 / Gnielinski, V., 1976 (튜브 쪽 상관식).</li>
+    <li>Bowman, R. A., Mueller, A. C., Nagle, W. M., Mean Temperature Difference in Design, Trans. ASME, 1940 (F 보정계수).</li>
+    <li>Copper Development Association (copper.org), Copper-Nickel Alloys for seawater: 설계 유속 기준.</li>
+    <li>Nickel Institute, Copper-Nickel 90-10 alloy data (열전도율).</li>
+    <li>MAN Energy Solutions, Engine Project Guide: 냉각기 최대 압력손실 0.5 bar.</li>
+    <li>Wikipedia "Marine heat exchangers", Marine Insight, Alfa Laval, API Heat Transfer, Thermex: 적용 분야.</li>
+    <li>Kays, W. M., London, A. L., Compact Heat Exchangers, McGraw-Hill (1 Shell 2 통로 ε-NTU 관계식).</li>
+  </ol>
+  <h3>그림·사진 출처</h3>
+  <ul class="refs">
+    <li>열교환 애니메이션: Claude(AI)로 제작, 설계 계산값 사용</li>
+    <li>그림 1·2 (측면 단면도, 관판 정면도): 본인 작성 (설계 치수로 그림)</li>
+    <li>그림 3·4·5: Google Gemini로 생성한 AI 개념 이미지</li>
+    <li>손계산 사진: 본인 작성 및 촬영</li>
+  </ul>
+</section>
+</main>
+<footer>202311401 박기준 · 열전달 Shell and Tube 열교환기 설계 과제 · 2026</footer>
+<script>
+(function(){
+const X=[...Array(21).keys()].map(i=>i*80);
+const T1=[32.0,32.22,32.45,32.68,32.9,33.13,33.36,33.59,33.83,34.06,34.3,34.53,34.77,35.01,35.25,35.5,35.74,35.99,36.24,36.49,36.74];
+const T2=[40.99,40.81,40.63,40.44,40.26,40.06,39.87,39.67,39.47,39.26,39.05,38.84,38.62,38.4,38.17,37.95,37.71,37.47,37.23,36.99,36.74];
+const TH=[74.71,75.17,75.63,76.1,76.58,77.06,77.55,78.04,78.54,79.04,79.55,80.07,80.59,81.12,81.66,82.2,82.74,83.3,83.86,84.43,85.0];
+const NS='http://www.w3.org/2000/svg';
+function itp(a,x){x=Math.max(0,Math.min(1600,x));const i=Math.min(19,Math.floor(x/80));const f=(x-i*80)/80;return a[i]+(a[i+1]-a[i])*f}
+function mix(c1,c2,f){f=Math.max(0,Math.min(1,f));const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const a=p(c1),b=p(c2);return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')+')'}
+const fc=t=>mix('#A32D2D','#F7C1C1',(85-t)/(85-74.71));
+const sc=t=>mix('#0C447C','#AFA9EC',(t-32)/(40.99-32));
+document.getElementById('lf').style.background='linear-gradient(90deg,'+fc(85)+','+fc(74.71)+')';
+document.getElementById('ls').style.background='linear-gradient(90deg,'+sc(32)+','+sc(40.99)+')';
+function grad(id,arr,cf){const g=document.getElementById(id);X.forEach((x,i)=>{const s=document.createElementNS(NS,'stop');s.setAttribute('offset',x/1600);s.setAttribute('stop-color',cf(arr[i]));g.appendChild(s)})}
+grad('gs',TH,fc);grad('g1',T1,sc);grad('g2',T2,sc);
+const tb=document.getElementById('tubes');
+[-82,-64,-46,-28,28,46,64,82].forEach(y=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',-25);r.setAttribute('y',y-6);r.setAttribute('width',1650);r.setAttribute('height',12);r.setAttribute('fill',y>0?'url(#g1)':'url(#g2)');tb.appendChild(r)});
+const bx=[1400,1250,1100,950,800,650,500,350,200];const bg=document.getElementById('baf');
+let pts=[[1500,-240],[1500,-60]];
+bx.forEach((x,i)=>{const r=document.createElementNS(NS,'rect');const cut=48;r.setAttribute('y',i%2==0?-97:-97+cut);r.setAttribute('height',194-cut);r.setAttribute('x',x-5);r.setAttribute('width',10);r.setAttribute('fill','#111');bg.appendChild(r);const y=i%2==0?75:-75;pts.push([x+70,y],[x-70,y])});
+pts.push([100,75],[100,245]);
+const ps=document.getElementById('psea'),pf=document.getElementById('pfr');
+pf.setAttribute('d','M'+pts.map(p=>p.join(',')).join(' L'));
+const Ls=ps.getTotalLength(),Lf=pf.getTotalLength();
+const dg=document.getElementById('dots');
+function mk(n){return [...Array(n)].map((_,i)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r',15);dg.appendChild(c);return {c,o:i/n}})}
+const sd=mk(34),fd=mk(34);
+function seaT(p){if(p.y>20&&p.x>-60)return itp(T1,p.x);if(p.y<-20&&p.x>-60)return itp(T2,p.x);if(p.x>1600)return 36.74;return p.y>0?32:40.99}
+function frT(p){if(p.y<-110)return 85;if(p.y>110)return 74.71;return itp(TH,p.x)}
+let run=true,ph=0,last=performance.now();
+const sp=document.getElementById('sp');
+function frame(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(run)ph+=dt*0.045*parseFloat(sp.value);
+sd.forEach(d=>{const p=ps.getPointAtLength(((d.o+ph)%1)*Ls);d.c.setAttribute('cx',p.x);d.c.setAttribute('cy',p.y);d.c.setAttribute('fill',sc(seaT(p)))});
+fd.forEach(d=>{const p=pf.getPointAtLength(((d.o+ph*0.9)%1)*Lf);d.c.setAttribute('cx',p.x);d.c.setAttribute('cy',p.y);d.c.setAttribute('fill',fc(frT(p)))});
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const pp=document.getElementById('pp');
+pp.onclick=()=>{run=!run;pp.textContent=run?'❚❚ 정지':'▶ 재생'};
+const svg=document.getElementById('hx'),cur=document.getElementById('cur'),ro=document.getElementById('ro');
+function mv(e){const pt=svg.createSVGPoint();const ev=e.touches?e.touches[0]:e;pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());if(q.x<0||q.x>1600){cur.setAttribute('visibility','hidden');return}
+cur.setAttribute('x1',q.x);cur.setAttribute('x2',q.x);cur.setAttribute('visibility','visible');
+ro.textContent='위치 '+(q.x/1000).toFixed(2)+' m · 청수 '+itp(TH,q.x).toFixed(1)+' ℃ · 해수 아래(1통로) '+itp(T1,q.x).toFixed(1)+' ℃ · 위(2통로) '+itp(T2,q.x).toFixed(1)+' ℃'}
+svg.addEventListener('mousemove',mv);svg.addEventListener('touchmove',mv,{passive:true});
+})();
+</script>
+</body></html>
